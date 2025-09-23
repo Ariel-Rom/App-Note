@@ -1,5 +1,11 @@
 package com.ArielRomero.App.Note.services;
 
+import com.ArielRomero.App.Note.repositories.NoteRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
 public class NoteService {
 
     /*
@@ -10,5 +16,10 @@ public class NoteService {
     3-ReadNote
     4-DeleteNote
      */
+
+    private final NoteRepository noteRepository;
+
+
+
 
 }

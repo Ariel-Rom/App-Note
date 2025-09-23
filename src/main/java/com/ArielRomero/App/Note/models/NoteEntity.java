@@ -8,6 +8,7 @@ import lombok.Setter;
 @Entity
 @Setter
 @Getter
+@Table(name = "notes")
 public class NoteEntity {
 
     @Id
@@ -19,8 +20,7 @@ public class NoteEntity {
     @Column(name = "note_title", nullable = false, length = 100)
     private String noteTitle;
 
-    @NotBlank
-    @Column(name = "text_note", length = 255)
+    @Column(name = "text_note", length = 1000)
     private String textNote;
 
     @ManyToOne

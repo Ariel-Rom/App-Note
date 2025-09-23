@@ -1,6 +1,7 @@
 package com.ArielRomero.App.Note.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.security.core.GrantedAuthority;
@@ -13,6 +14,7 @@ import java.util.List;
 @Entity
 @Setter
 @Getter
+@Table(name = "users")
 public class UserEntity implements UserDetails {
 
     @Id
@@ -24,6 +26,7 @@ public class UserEntity implements UserDetails {
     private Long username;
 
     @Column(name = "hashed_password", nullable = false, length = 100)
+    @Size(min = 8, max = 16)
     private String password;
 
     @Override
